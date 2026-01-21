@@ -1,0 +1,226 @@
+@page "/risk"
+@inject OptionsTradingPlatform.Data.ApplicationDbContext DbContext
+
+<PageTitle>Risk Management</PageTitle>
+
+<div class="container-fluid">
+    <div class="row mb-3">
+        <div class="col-12">
+            <h2>Risk Management</h2>
+            <p class="text-muted">Configure risk limits and capital management</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h5 class="mb-0">💰 Capital Management</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Total Capital (₹)</label>
+                        <input type="number" class="form-control" @bind="totalCapital" @bind:event="oninput" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Capital Allocated</label>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" style="width: @(capitalAllocatedPercent)%">
+                                @(capitalAllocatedPercent)%
+                            </div>
+                        </div>
+                        <small class="text-muted">₹@(capitalAllocated.ToString("N2")) of ₹@(totalCapital.ToString("N2"))</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Available Capital</label>
+                        <div class="alert alert-info mb-0">
+                            ₹@(availableCapital.ToString("N2")) (@(availableCapitalPercent)%)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h5 class="mb-0">🎯 Per-Trade Risk Limits</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Max Risk Per Trade (%)</label>
+                        <input type="number" class="form-control" @bind="maxRiskPerTrade" step="0.1" />
+                        <small class="text-muted">Maximum risk per trade as percentage of capital</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Max Absolute Risk (₹)</label>
+                        <input type="number" class="form-control" @bind="maxAbsoluteRisk" />
+                        <small class="text-muted">Optional: Maximum absolute risk per trade</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h5 class="mb-0">📊 Daily Limits</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Max Trades Per Day</label>
+                        <input type="number" class="form-control" @bind="maxTradesPerDay" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Max Loss Per Day (₹)</label>
+                        <input type="number" class="form-control" @bind="maxLossPerDay" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Max Profit Target (₹)</label>
+                        <input type="number" class="form-control" @bind="maxProfitTarget" />
+                        <small class="text-muted">Auto-disable strategies when reached</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h5 class="mb-0">📉 Drawdown Protection</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Max Drawdown (%)</label>
+                        <input type="number" class="form-control" @bind="maxDrawdown" step="0.1" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Current Drawdown</label>
+                        <div class="alert @(currentDrawdown < 0 ? "alert-danger" : "alert-success") mb-0">
+                            @(currentDrawdown.ToString("N2"))%
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Action on Max Drawdown</label>
+                        <select class="form-select" @bind="drawdownAction">
+                            <option value="StopAll">Stop All Strategies</option>
+                            <option value="StopLosing">Stop Losing Strategies Only</option>
+                            <option value="Alert">Alert Only</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">🚨 Circuit Breakers</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Emergency Stop</label>
+                        <button class="btn btn-danger" @onclick="EmergencyStop">
+                            🔴 STOP ALL TRADES
+                        </button>
+                        <small class="text-muted ms-2">Immediately stops all active strategies</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Auto-Stop Conditions</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" @bind="stopOnDailyLoss" />
+                            <label class="form-check-label">
+                                Stop if daily loss > ₹@(maxLossPerDay.ToString("N2"))
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" @bind="stopOnDrawdown" />
+                            <label class="form-check-label">
+                                Stop if drawdown > @(maxDrawdown)%
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" @bind="stopOnVolatility" />
+                            <label class="form-check-label">
+                                Stop if market volatility > 5%
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-12">
+            <button class="btn btn-primary" @onclick="SaveRiskSettings">
+                💾 Save All Settings
+            </button>
+        </div>
+    </div>
+</div>
+
+@code {
+    private decimal totalCapital = 100000;
+    private decimal capitalAllocated = 65000;
+    private decimal maxRiskPerTrade = 2;
+    private decimal maxAbsoluteRisk = 2000;
+    private int maxTradesPerDay = 10;
+    private decimal maxLossPerDay = 5000;
+    private decimal maxProfitTarget = 10000;
+    private decimal maxDrawdown = 10;
+    private decimal currentDrawdown = -2.5m;
+    private string drawdownAction = "StopAll";
+    private bool stopOnDailyLoss = true;
+    private bool stopOnDrawdown = true;
+    private bool stopOnVolatility = false;
+
+    private decimal capitalAllocatedPercent => totalCapital > 0 ? (capitalAllocated / totalCapital) * 100 : 0;
+    private decimal availableCapital => totalCapital - capitalAllocated;
+    private decimal availableCapitalPercent => totalCapital > 0 ? (availableCapital / totalCapital) * 100 : 0;
+
+    private async Task SaveRiskSettings()
+    {
+        // Save to database
+        try
+        {
+            // Save to SystemSettings table
+            var settings = new Dictionary<string, string>
+            {
+                { "TotalCapital", totalCapital.ToString() },
+                { "MaxRiskPerTrade", maxRiskPerTrade.ToString() },
+                { "MaxTradesPerDay", maxTradesPerDay.ToString() },
+                { "MaxLossPerDay", maxLossPerDay.ToString() },
+                { "MaxDrawdown", maxDrawdown.ToString() }
+            };
+
+            foreach (var setting in settings)
+            {
+                var existing = await DbContext.Settings.FirstOrDefaultAsync(s => s.Key == setting.Key);
+                if (existing != null)
+                {
+                    existing.Value = setting.Value;
+                    existing.UpdatedAt = DateTime.UtcNow;
+                }
+                else
+                {
+                    DbContext.Settings.Add(new OptionsTradingPlatform.Data.Models.SystemSetting
+                    {
+                        Key = setting.Key,
+                        Value = setting.Value,
+                        UpdatedAt = DateTime.UtcNow
+                    });
+                }
+            }
+
+            await DbContext.SaveChangesAsync();
+        }
+        catch (Exception ex)
+        {
+            // Handle error
+        }
+    }
+
+    private void EmergencyStop()
+    {
+        // TODO: Implement emergency stop
+    }
+}

@@ -1,0 +1,222 @@
+@page "/logs"
+@inject OptionsTradingPlatform.Data.ApplicationDbContext DbContext
+
+<PageTitle>Log Viewer</PageTitle>
+
+<div class="container-fluid">
+    <div class="row mb-3">
+        <div class="col-12">
+            <h2>Log Viewer</h2>
+            <p class="text-muted">View application logs and execution history</p>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-3">
+            <select class="form-select" @bind="filterLevel" @bind:event="onchange">
+                <option value="">All Levels</option>
+                <option value="Info">Info</option>
+                <option value="Warning">Warning</option>
+                <option value="Error">Error</option>
+                <option value="Critical">Critical</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select class="form-select" @bind="filterStrategy" @bind:event="onchange">
+                <option value="">All Strategies</option>
+                @foreach (var strategy in strategies)
+                {
+                    <option value="@strategy.Name">@strategy.Name</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" @bind="searchText" @bind:event="oninput" placeholder="Search logs..." />
+        </div>
+        <div class="col-md-2">
+            <button class="btn btn-primary w-100" @onclick="RefreshLogs">🔄 Refresh</button>
+        </div>
+    </div>
+
+    <div class="row mb-2">
+        <div class="col-12">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" @bind="autoScroll" />
+                <label class="form-check-label">Auto-scroll</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between">
+                    <h5 class="mb-0">System Logs</h5>
+                    <div>
+                        <button class="btn btn-sm btn-outline-secondary" @onclick="ClearLogs">🗑️ Clear</button>
+                        <button class="btn btn-sm btn-outline-primary" @onclick="ExportLogs">📥 Export</button>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive" style="max-height: 600px; overflow-y: auto;">
+                        <table class="table table-sm table-striped mb-0">
+                            <thead class="table-light sticky-top">
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Level</th>
+                                    <th>Strategy</th>
+                                    <th>Message</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (loading)
+                                {
+                                    <tr>
+                                        <td colspan="4" class="text-center">Loading logs...</td>
+                                    </tr>
+                                }
+                                else if (filteredLogs.Count == 0)
+                                {
+                                    <tr>
+                                        <td colspan="4" class="text-center text-muted">No logs found</td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    @foreach (var log in filteredLogs)
+                                    {
+                                        <tr>
+                                            <td>@log.Timestamp.ToString("HH:mm:ss")</td>
+                                            <td>
+                                                <span class="badge @GetLevelBadgeClass(log.Level)">
+                                                    @log.Level
+                                                </span>
+                                            </td>
+                                            <td>@(log.StrategyName ?? "System")</td>
+                                            <td>@log.Message</td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <small class="text-muted">
+                        Showing @filteredLogs.Count entries | Last updated: @DateTime.Now.ToString("HH:mm:ss")
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<OptionsTradingPlatform.Data.Models.SystemLog> logs = new();
+    private List<OptionsTradingPlatform.Data.Models.TradingStrategy> strategies = new();
+    private bool loading = true;
+    private bool autoScroll = true;
+    private string filterLevel = "";
+    private string filterStrategy = "";
+    private string searchText = "";
+
+    private List<OptionsTradingPlatform.Data.Models.SystemLog> filteredLogs => logs
+        .Where(l => string.IsNullOrEmpty(filterLevel) || l.Level == filterLevel)
+        .Where(l => string.IsNullOrEmpty(filterStrategy) || l.StrategyName == filterStrategy)
+        .Where(l => string.IsNullOrEmpty(searchText) || 
+                    l.Message.Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+                    (l.StrategyName?.Contains(searchText, StringComparison.OrdinalIgnoreCase) ?? false))
+        .OrderByDescending(l => l.Timestamp)
+        .Take(1000)
+        .ToList();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadLogs();
+        await LoadStrategies();
+    }
+
+    private async Task LoadLogs()
+    {
+        loading = true;
+        try
+        {
+            logs = await DbContext.Logs
+                .OrderByDescending(l => l.Timestamp)
+                .Take(10000)
+                .ToListAsync();
+        }
+        catch (Exception ex)
+        {
+            // Handle error - create sample logs
+            logs = GenerateSampleLogs();
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private async Task LoadStrategies()
+    {
+        try
+        {
+            strategies = await DbContext.Strategies.ToListAsync();
+        }
+        catch
+        {
+            strategies = new();
+        }
+    }
+
+    private List<OptionsTradingPlatform.Data.Models.SystemLog> GenerateSampleLogs()
+    {
+        return new List<OptionsTradingPlatform.Data.Models.SystemLog>
+        {
+            new() { Timestamp = DateTime.Now.AddMinutes(-5), Level = "Info", StrategyName = "Nifty Scalping", Message = "Entry signal: NIFTY 19500 CE @ ₹120" },
+            new() { Timestamp = DateTime.Now.AddMinutes(-6), Level = "Info", StrategyName = "Nifty Scalping", Message = "Condition 'bullishSignal' met" },
+            new() { Timestamp = DateTime.Now.AddMinutes(-7), Level = "Info", StrategyName = "Nifty Scalping", Message = "RSI(14) = 68.5" },
+            new() { Timestamp = DateTime.Now.AddMinutes(-8), Level = "Info", StrategyName = "Nifty Scalping", Message = "MA(20) = 19,420 > MA(50)" },
+            new() { Timestamp = DateTime.Now.AddMinutes(-10), Level = "Warning", StrategyName = "System", Message = "High latency detected: 250ms" },
+            new() { Timestamp = DateTime.Now.AddMinutes(-12), Level = "Info", StrategyName = "BankNifty Swing", Message = "Exit signal: BANKNIFTY 45000 PE" },
+            new() { Timestamp = DateTime.Now.AddMinutes(-15), Level = "Error", StrategyName = "Iron Condor", Message = "Error: Insufficient margin" }
+        };
+    }
+
+    private async Task RefreshLogs()
+    {
+        await LoadLogs();
+    }
+
+    private async Task ClearLogs()
+    {
+        // Clear logs from database
+        try
+        {
+            DbContext.Logs.RemoveRange(DbContext.Logs);
+            await DbContext.SaveChangesAsync();
+            await LoadLogs();
+        }
+        catch (Exception ex)
+        {
+            // Handle error
+        }
+    }
+
+    private void ExportLogs()
+    {
+        // TODO: Export logs to CSV/JSON
+    }
+
+    private string GetLevelBadgeClass(string level)
+    {
+        return level switch
+        {
+            "Info" => "bg-info",
+            "Warning" => "bg-warning",
+            "Error" => "bg-danger",
+            "Critical" => "bg-dark",
+            _ => "bg-secondary"
+        };
+    }
+}

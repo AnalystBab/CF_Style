@@ -1,0 +1,41 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\css\\app.css",
+      "PackagePath": "staticwebassets\\css\\app.css"
+    },
+    {
+      "Id": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\css\\bootstrap\\bootstrap.min.css",
+      "PackagePath": "staticwebassets\\css\\bootstrap\\bootstrap.min.css"
+    },
+    {
+      "Id": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\js\\monaco-editor-loader.js",
+      "PackagePath": "staticwebassets\\js\\monaco-editor-loader.js"
+    },
+    {
+      "Id": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\js\\monaco-setup.js",
+      "PackagePath": "staticwebassets\\js\\monaco-setup.js"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.OptionsTradingPlatform.Admin.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssetEndpoints.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.OptionsTradingPlatform.Admin.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.OptionsTradingPlatform.Admin.props",
+      "PackagePath": "build\\OptionsTradingPlatform.Admin.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.OptionsTradingPlatform.Admin.props",
+      "PackagePath": "buildMultiTargeting\\OptionsTradingPlatform.Admin.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.OptionsTradingPlatform.Admin.props",
+      "PackagePath": "buildTransitive\\OptionsTradingPlatform.Admin.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

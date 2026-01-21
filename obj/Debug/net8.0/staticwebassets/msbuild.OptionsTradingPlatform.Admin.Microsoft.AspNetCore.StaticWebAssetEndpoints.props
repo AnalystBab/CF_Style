@@ -1,0 +1,52 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAssetEndpoint Include="_content/OptionsTradingPlatform.Admin/css/app.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\app.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-Weyv26lCrHSLxnqLJtnL8ZMI5VVOwwpgFHn2sY1tqlE="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"16565"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022Weyv26lCrHSLxnqLJtnL8ZMI5VVOwwpgFHn2sY1tqlE=\u0022"},{"Name":"Last-Modified","Value":"Wed, 21 Jan 2026 01:57:44 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/OptionsTradingPlatform.Admin/css/app.far256e505.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\app.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"far256e505"},{"Name":"integrity","Value":"sha256-Weyv26lCrHSLxnqLJtnL8ZMI5VVOwwpgFHn2sY1tqlE="},{"Name":"label","Value":"_content/OptionsTradingPlatform.Admin/css/app.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"16565"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022Weyv26lCrHSLxnqLJtnL8ZMI5VVOwwpgFHn2sY1tqlE=\u0022"},{"Name":"Last-Modified","Value":"Wed, 21 Jan 2026 01:57:44 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/OptionsTradingPlatform.Admin/css/bootstrap/bootstrap.min.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\bootstrap\bootstrap.min.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-bbvGMybtyAfXlqQIh6SJ\u002BxY0EqFtLz7L6LVzuWHxGrk="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"854"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022bbvGMybtyAfXlqQIh6SJ\u002BxY0EqFtLz7L6LVzuWHxGrk=\u0022"},{"Name":"Last-Modified","Value":"Tue, 20 Jan 2026 17:17:57 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/OptionsTradingPlatform.Admin/css/bootstrap/bootstrap.min.vprha1fvqj.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\bootstrap\bootstrap.min.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"vprha1fvqj"},{"Name":"integrity","Value":"sha256-bbvGMybtyAfXlqQIh6SJ\u002BxY0EqFtLz7L6LVzuWHxGrk="},{"Name":"label","Value":"_content/OptionsTradingPlatform.Admin/css/bootstrap/bootstrap.min.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"854"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022bbvGMybtyAfXlqQIh6SJ\u002BxY0EqFtLz7L6LVzuWHxGrk=\u0022"},{"Name":"Last-Modified","Value":"Tue, 20 Jan 2026 17:17:57 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/OptionsTradingPlatform.Admin/js/monaco-editor-loader.d74ikh7s3d.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\monaco-editor-loader.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"d74ikh7s3d"},{"Name":"integrity","Value":"sha256-yc0h1gfaLjJB9d79QAdgDqtjgT5Pw\u002BGqjXCya4dxWOo="},{"Name":"label","Value":"_content/OptionsTradingPlatform.Admin/js/monaco-editor-loader.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"8812"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022yc0h1gfaLjJB9d79QAdgDqtjgT5Pw\u002BGqjXCya4dxWOo=\u0022"},{"Name":"Last-Modified","Value":"Tue, 20 Jan 2026 18:20:46 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/OptionsTradingPlatform.Admin/js/monaco-editor-loader.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\monaco-editor-loader.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-yc0h1gfaLjJB9d79QAdgDqtjgT5Pw\u002BGqjXCya4dxWOo="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"8812"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022yc0h1gfaLjJB9d79QAdgDqtjgT5Pw\u002BGqjXCya4dxWOo=\u0022"},{"Name":"Last-Modified","Value":"Tue, 20 Jan 2026 18:20:46 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/OptionsTradingPlatform.Admin/js/monaco-setup.5ien7fq42r.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\monaco-setup.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"5ien7fq42r"},{"Name":"integrity","Value":"sha256-LUxiu3bSnHoQ5wG0EyX2q0ZsZb1PVo0EGFTRvqm1eMw="},{"Name":"label","Value":"_content/OptionsTradingPlatform.Admin/js/monaco-setup.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"2432"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022LUxiu3bSnHoQ5wG0EyX2q0ZsZb1PVo0EGFTRvqm1eMw=\u0022"},{"Name":"Last-Modified","Value":"Tue, 20 Jan 2026 18:20:46 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/OptionsTradingPlatform.Admin/js/monaco-setup.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\monaco-setup.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-LUxiu3bSnHoQ5wG0EyX2q0ZsZb1PVo0EGFTRvqm1eMw="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"2432"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022LUxiu3bSnHoQ5wG0EyX2q0ZsZb1PVo0EGFTRvqm1eMw=\u0022"},{"Name":"Last-Modified","Value":"Tue, 20 Jan 2026 18:20:46 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+  </ItemGroup>
+</Project>

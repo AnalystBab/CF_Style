@@ -1,0 +1,73 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = OptionsTradingPlatform.Admin
+build_property.RootNamespace = OptionsTradingPlatform.Admin
+build_property.ProjectDir = C:\Users\babu\Documents\CF_STYLE\src\OptionsTradingPlatform.Admin\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\babu\Documents\CF_STYLE\src\OptionsTradingPlatform.Admin
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/babu/Documents/CF_STYLE/src/OptionsTradingPlatform.Admin/App.razor]
+build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/babu/Documents/CF_STYLE/src/OptionsTradingPlatform.Admin/Pages/Connections.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ29ubmVjdGlvbnMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/babu/Documents/CF_STYLE/src/OptionsTradingPlatform.Admin/Pages/Dashboard.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGFzaGJvYXJkLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/babu/Documents/CF_STYLE/src/OptionsTradingPlatform.Admin/Pages/Logs.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTG9ncy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/babu/Documents/CF_STYLE/src/OptionsTradingPlatform.Admin/Pages/Market.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcTWFya2V0LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/babu/Documents/CF_STYLE/src/OptionsTradingPlatform.Admin/Pages/Risk.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUmlzay5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/babu/Documents/CF_STYLE/src/OptionsTradingPlatform.Admin/Pages/Strategies.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RyYXRlZ2llcy5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/babu/Documents/CF_STYLE/src/OptionsTradingPlatform.Admin/Pages/StrategyEditor.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcU3RyYXRlZ3lFZGl0b3IucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/babu/Documents/CF_STYLE/src/OptionsTradingPlatform.Admin/Shared/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE1haW5MYXlvdXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/babu/Documents/CF_STYLE/src/OptionsTradingPlatform.Admin/Shared/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = U2hhcmVkXE5hdk1lbnUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/babu/Documents/CF_STYLE/src/OptionsTradingPlatform.Admin/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/babu/Documents/CF_STYLE/src/OptionsTradingPlatform.Admin/Pages/_Host.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0hvc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/babu/Documents/CF_STYLE/src/OptionsTradingPlatform.Admin/Pages/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcX0xheW91dC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

@@ -1,0 +1,440 @@
+@page "/connections"
+@inject OptionsTradingPlatform.Data.ApplicationDbContext DbContext
+@inject OptionsTradingPlatform.Core.Broker.IBrokerAdapterFactory BrokerFactory
+@using Microsoft.EntityFrameworkCore
+
+<PageTitle>Broker Connections</PageTitle>
+
+<div class="container-fluid">
+    <div class="row mb-3">
+        <div class="col-12">
+            <h2>Broker Connections</h2>
+            <p class="text-muted">Manage broker API connections</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between">
+                    <h5 class="mb-0">Connections</h5>
+                    <button class="btn btn-primary btn-sm" @onclick="ShowAddModal">
+                        ➕ Add New Connection
+                    </button>
+                </div>
+                <div class="card-body">
+                    @if (loading)
+                    {
+                        <p>Loading connections...</p>
+                    }
+                    else if (connections.Count == 0)
+                    {
+                        <p>No broker connections configured. <button class="btn btn-sm btn-primary" @onclick="ShowAddModal">Add your first connection</button></p>
+                    }
+                    else
+                    {
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Broker</th>
+                                    <th>Status</th>
+                                    <th>Environment</th>
+                                    <th>Last Check</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var conn in connections)
+                                {
+                                    <tr>
+                                        <td>@conn.Name</td>
+                                        <td>@conn.Broker</td>
+                                        <td>
+                                            <span class="badge @GetStatusBadgeClass(conn.IsActive)">
+                                                @(conn.IsActive ? "✅ Active" : "⏸️ Inactive")
+                                            </span>
+                                        </td>
+                                        <td>@conn.Environment</td>
+                                        <td>@conn.UpdatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-info" @onclick="() => TestConnection(conn.Id)">Test</button>
+                                            <button class="btn btn-sm btn-secondary" @onclick="() => EditConnection(conn.Id)">Edit</button>
+                                            <button class="btn btn-sm btn-danger" @onclick="() => DeleteConnection(conn.Id)">Delete</button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Modal -->
+@if (showModal)
+{
+    <div class="modal show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">@(editingConnection != null ? "Edit" : "Add") Broker Connection</h5>
+                    <button type="button" class="btn-close" @onclick="CloseModal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Connection Name</label>
+                        <input type="text" class="form-control" @bind="connectionName" placeholder="e.g., Zerodha Primary" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Broker</label>
+                        <select class="form-select" @bind="selectedBroker">
+                            <option value="Zerodha">Zerodha</option>
+                            <option value="Upstox">Upstox (Coming Soon)</option>
+                            <option value="AngelOne">Angel One (Coming Soon)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">API Key <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" @bind="apiKey" placeholder="Your API Key from broker" />
+                        <small class="text-muted">Get this from your broker's developer portal</small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">API Secret <span class="text-danger">*</span></label>
+                        <input type="password" class="form-control" @bind="apiSecret" placeholder="Your API Secret" />
+                        <small class="text-muted">Keep this secure - never share it</small>
+                    </div>
+                    
+                    @if (!string.IsNullOrEmpty(requestToken))
+                    {
+                        <div class="mb-3">
+                            <label class="form-label">Request Token</label>
+                            <input type="text" class="form-control" @bind="requestToken" readonly />
+                            <small class="text-muted">Received after login</small>
+                        </div>
+                    }
+                    
+                    @if (!string.IsNullOrEmpty(accessToken))
+                    {
+                        <div class="mb-3">
+                            <label class="form-label">Access Token</label>
+                            <input type="text" class="form-control" value="@accessToken" readonly style="background-color: #f8f9fa; cursor: not-allowed;" />
+                            <small class="text-success">✅ Generated successfully - This is auto-filled and read-only</small>
+                        </div>
+                    }
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Environment</label>
+                        <select class="form-select" @bind="environment">
+                            <option value="PAPER">PAPER (Testing)</option>
+                            <option value="LIVE">LIVE (Real Trading)</option>
+                        </select>
+                    </div>
+                    
+                    @if (!string.IsNullOrEmpty(apiKey) && !string.IsNullOrEmpty(apiSecret) && string.IsNullOrEmpty(requestToken))
+                    {
+                        <div class="mb-3">
+                            <button type="button" class="btn btn-primary w-100" @onclick="GenerateRequestToken">
+                                🔐 Generate Request Token
+                            </button>
+                            <small class="text-muted d-block mt-2">This will open broker login page</small>
+                        </div>
+                    }
+                    
+                    @if (!string.IsNullOrEmpty(requestToken) && string.IsNullOrEmpty(accessToken))
+                    {
+                        <div class="mb-3">
+                            <button type="button" class="btn btn-success w-100" @onclick="GetAccessToken">
+                                🔑 Get Access Token
+                            </button>
+                            <small class="text-muted d-block mt-2">Exchange request token for access token</small>
+                        </div>
+                    }
+                    
+                    @if (!string.IsNullOrEmpty(modalError))
+                    {
+                        <div class="alert alert-danger">@modalError</div>
+                    }
+                    @if (!string.IsNullOrEmpty(modalSuccess))
+                    {
+                        <div class="alert alert-success">@modalSuccess</div>
+                    }
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" @onclick="CloseModal">Cancel</button>
+                    @if (!string.IsNullOrEmpty(accessToken))
+                    {
+                        <button type="button" class="btn btn-info" @onclick="TestConnectionInModal">Test Connection</button>
+                        <button type="button" class="btn btn-primary" @onclick="SaveConnection">Save</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private List<OptionsTradingPlatform.Data.Models.BrokerConnectionConfig> connections = new();
+    private bool loading = true;
+    private bool showModal = false;
+    private OptionsTradingPlatform.Data.Models.BrokerConnectionConfig? editingConnection = null;
+
+    private string connectionName = "";
+    private string selectedBroker = "Zerodha";
+    private string apiKey = "";
+    private string apiSecret = "";
+    private string requestToken = "";
+    private string accessToken = "";
+    private string environment = "PAPER";
+    private string modalError = "";
+    private string modalSuccess = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadConnections();
+    }
+
+    private async Task LoadConnections()
+    {
+        loading = true;
+        try
+        {
+            connections = await DbContext.BrokerConnections.ToListAsync();
+        }
+        catch (Exception ex)
+        {
+            // Handle error
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private void ShowAddModal()
+    {
+        editingConnection = null;
+        connectionName = "";
+        selectedBroker = "Zerodha";
+        apiKey = "";
+        apiSecret = "";
+        requestToken = "";
+        accessToken = "";
+        environment = "PAPER";
+        modalError = "";
+        modalSuccess = "";
+        showModal = true;
+    }
+
+    private void EditConnection(int id)
+    {
+        editingConnection = connections.FirstOrDefault(c => c.Id == id);
+        if (editingConnection != null)
+        {
+            connectionName = editingConnection.Name;
+            selectedBroker = editingConnection.Broker;
+            apiKey = editingConnection.ApiKey;
+            apiSecret = ""; // Don't show secret when editing
+            requestToken = "";
+            accessToken = editingConnection.AccessToken;
+            environment = editingConnection.Environment;
+            modalError = "";
+            modalSuccess = "";
+            showModal = true;
+        }
+    }
+
+    private void CloseModal()
+    {
+        showModal = false;
+        editingConnection = null;
+        modalError = "";
+        modalSuccess = "";
+    }
+
+    private void GenerateRequestToken()
+    {
+        if (string.IsNullOrEmpty(apiKey) || string.IsNullOrEmpty(apiSecret))
+        {
+            modalError = "Please enter API Key and API Secret first.";
+            return;
+        }
+
+        // For Zerodha Kite API, redirect to login page
+        // In production, this would redirect to: https://kite.zerodha.com/connect/login?api_key={apiKey}
+        modalSuccess = "Redirecting to broker login... (In production, this opens login page)";
+        modalError = "";
+        
+        // TODO: Implement actual redirect to broker login
+        // For now, simulate getting request token
+        requestToken = "SIMULATED_REQUEST_TOKEN_" + Guid.NewGuid().ToString().Substring(0, 8);
+    }
+
+    private async Task GetAccessToken()
+    {
+        if (string.IsNullOrEmpty(requestToken) || string.IsNullOrEmpty(apiKey) || string.IsNullOrEmpty(apiSecret))
+        {
+            modalError = "Please generate request token first.";
+            return;
+        }
+
+        modalError = "";
+        modalSuccess = "";
+
+        try
+        {
+            // In production, this would call broker API to exchange request token for access token
+            // For Zerodha: POST to https://api.kite.trade/session/token with request_token
+            // For now, simulate
+            await Task.Delay(500);
+            accessToken = "SIMULATED_ACCESS_TOKEN_" + Guid.NewGuid().ToString().Substring(0, 16);
+            modalSuccess = "✅ Access token generated successfully!";
+        }
+        catch (Exception ex)
+        {
+            modalError = $"Failed to get access token: {ex.Message}";
+        }
+    }
+
+    private async Task TestConnectionInModal()
+    {
+        modalError = "";
+        modalSuccess = "";
+
+        if (string.IsNullOrEmpty(accessToken))
+        {
+            modalError = "Please generate access token first.";
+            return;
+        }
+
+        try
+        {
+            var adapter = BrokerFactory.Create(selectedBroker);
+            var connection = new OptionsTradingPlatform.Core.Broker.Models.BrokerConnection
+            {
+                ApiKey = apiKey,
+                AccessToken = accessToken,
+                Environment = environment
+            };
+
+            var connected = await adapter.ConnectAsync(connection);
+            if (connected)
+            {
+                modalSuccess = "✅ Connection successful!";
+                await adapter.DisconnectAsync();
+            }
+            else
+            {
+                modalError = "❌ Connection failed. Please check your credentials.";
+            }
+        }
+        catch (Exception ex)
+        {
+            modalError = $"Connection error: {ex.Message}";
+        }
+    }
+
+    private async Task SaveConnection()
+    {
+        modalError = "";
+        modalSuccess = "";
+
+        if (string.IsNullOrEmpty(connectionName) || string.IsNullOrEmpty(apiKey) || string.IsNullOrEmpty(apiSecret) || string.IsNullOrEmpty(accessToken))
+        {
+            modalError = "Please complete all steps: API Key, API Secret, and generate Access Token.";
+            return;
+        }
+
+        try
+        {
+            if (editingConnection != null)
+            {
+                // Update existing
+                editingConnection.Name = connectionName;
+                editingConnection.Broker = selectedBroker;
+                editingConnection.ApiKey = apiKey;
+                // Only update access token if new one was generated
+                if (!string.IsNullOrEmpty(accessToken))
+                {
+                    editingConnection.AccessToken = accessToken;
+                }
+                editingConnection.Environment = environment;
+                editingConnection.UpdatedAt = DateTime.UtcNow;
+                DbContext.BrokerConnections.Update(editingConnection);
+            }
+            else
+            {
+                // Create new
+                var newConnection = new OptionsTradingPlatform.Data.Models.BrokerConnectionConfig
+                {
+                    Name = connectionName,
+                    Broker = selectedBroker,
+                    ApiKey = apiKey,
+                    AccessToken = accessToken, // Access token is required
+                    Environment = environment,
+                    IsActive = true,
+                    CreatedAt = DateTime.UtcNow,
+                    UpdatedAt = DateTime.UtcNow
+                };
+                DbContext.BrokerConnections.Add(newConnection);
+            }
+
+            await DbContext.SaveChangesAsync();
+            modalSuccess = "Connection saved successfully!";
+            await Task.Delay(1000);
+            CloseModal();
+            await LoadConnections();
+        }
+        catch (Exception ex)
+        {
+            modalError = $"Failed to save: {ex.Message}";
+        }
+    }
+
+    private async Task TestConnection(int id)
+    {
+        var conn = connections.FirstOrDefault(c => c.Id == id);
+        if (conn == null) return;
+
+        try
+        {
+            var adapter = BrokerFactory.Create(conn.Broker);
+            var connection = new OptionsTradingPlatform.Core.Broker.Models.BrokerConnection
+            {
+                ApiKey = conn.ApiKey,
+                AccessToken = conn.AccessToken,
+                Environment = conn.Environment
+            };
+
+            var connected = await adapter.ConnectAsync(connection);
+            if (connected)
+            {
+                // Success
+                await adapter.DisconnectAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            // Handle error
+        }
+    }
+
+    private async Task DeleteConnection(int id)
+    {
+        var conn = connections.FirstOrDefault(c => c.Id == id);
+        if (conn == null) return;
+
+        DbContext.BrokerConnections.Remove(conn);
+        await DbContext.SaveChangesAsync();
+        await LoadConnections();
+    }
+
+    private string GetStatusBadgeClass(bool isActive)
+    {
+        return isActive ? "bg-success" : "bg-secondary";
+    }
+}

@@ -1,0 +1,434 @@
+{
+  "Version": 1,
+  "Hash": "b8EROZadySKdh3sTQ01h1DEf4xMRSMOHZx1Riq26VD8=",
+  "Source": "OptionsTradingPlatform.Admin",
+  "BasePath": "_content/OptionsTradingPlatform.Admin",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "OptionsTradingPlatform.Admin\\wwwroot",
+      "Source": "OptionsTradingPlatform.Admin",
+      "ContentRoot": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\",
+      "BasePath": "_content/OptionsTradingPlatform.Admin",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\css\\app.css",
+      "SourceId": "OptionsTradingPlatform.Admin",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\",
+      "BasePath": "_content/OptionsTradingPlatform.Admin",
+      "RelativePath": "css/app#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "far256e505",
+      "Integrity": "Weyv26lCrHSLxnqLJtnL8ZMI5VVOwwpgFHn2sY1tqlE=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\app.css"
+    },
+    {
+      "Identity": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\css\\bootstrap\\bootstrap.min.css",
+      "SourceId": "OptionsTradingPlatform.Admin",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\",
+      "BasePath": "_content/OptionsTradingPlatform.Admin",
+      "RelativePath": "css/bootstrap/bootstrap.min#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "vprha1fvqj",
+      "Integrity": "bbvGMybtyAfXlqQIh6SJ+xY0EqFtLz7L6LVzuWHxGrk=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\bootstrap\\bootstrap.min.css"
+    },
+    {
+      "Identity": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\js\\monaco-editor-loader.js",
+      "SourceId": "OptionsTradingPlatform.Admin",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\",
+      "BasePath": "_content/OptionsTradingPlatform.Admin",
+      "RelativePath": "js/monaco-editor-loader#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "d74ikh7s3d",
+      "Integrity": "yc0h1gfaLjJB9d79QAdgDqtjgT5Pw+GqjXCya4dxWOo=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\monaco-editor-loader.js"
+    },
+    {
+      "Identity": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\js\\monaco-setup.js",
+      "SourceId": "OptionsTradingPlatform.Admin",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\",
+      "BasePath": "_content/OptionsTradingPlatform.Admin",
+      "RelativePath": "js/monaco-setup#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "5ien7fq42r",
+      "Integrity": "LUxiu3bSnHoQ5wG0EyX2q0ZsZb1PVo0EGFTRvqm1eMw=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\monaco-setup.js"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "css/app.css",
+      "AssetFile": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\css\\app.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "16565"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Weyv26lCrHSLxnqLJtnL8ZMI5VVOwwpgFHn2sY1tqlE=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 21 Jan 2026 01:57:44 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Weyv26lCrHSLxnqLJtnL8ZMI5VVOwwpgFHn2sY1tqlE="
+        }
+      ]
+    },
+    {
+      "Route": "css/app.far256e505.css",
+      "AssetFile": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\css\\app.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "16565"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Weyv26lCrHSLxnqLJtnL8ZMI5VVOwwpgFHn2sY1tqlE=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Wed, 21 Jan 2026 01:57:44 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "far256e505"
+        },
+        {
+          "Name": "label",
+          "Value": "css/app.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Weyv26lCrHSLxnqLJtnL8ZMI5VVOwwpgFHn2sY1tqlE="
+        }
+      ]
+    },
+    {
+      "Route": "css/bootstrap/bootstrap.min.css",
+      "AssetFile": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\css\\bootstrap\\bootstrap.min.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "854"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bbvGMybtyAfXlqQIh6SJ+xY0EqFtLz7L6LVzuWHxGrk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 20 Jan 2026 17:17:57 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-bbvGMybtyAfXlqQIh6SJ+xY0EqFtLz7L6LVzuWHxGrk="
+        }
+      ]
+    },
+    {
+      "Route": "css/bootstrap/bootstrap.min.vprha1fvqj.css",
+      "AssetFile": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\css\\bootstrap\\bootstrap.min.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "854"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"bbvGMybtyAfXlqQIh6SJ+xY0EqFtLz7L6LVzuWHxGrk=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 20 Jan 2026 17:17:57 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "vprha1fvqj"
+        },
+        {
+          "Name": "label",
+          "Value": "css/bootstrap/bootstrap.min.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-bbvGMybtyAfXlqQIh6SJ+xY0EqFtLz7L6LVzuWHxGrk="
+        }
+      ]
+    },
+    {
+      "Route": "js/monaco-editor-loader.d74ikh7s3d.js",
+      "AssetFile": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\js\\monaco-editor-loader.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8812"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"yc0h1gfaLjJB9d79QAdgDqtjgT5Pw+GqjXCya4dxWOo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 20 Jan 2026 18:20:46 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "d74ikh7s3d"
+        },
+        {
+          "Name": "label",
+          "Value": "js/monaco-editor-loader.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-yc0h1gfaLjJB9d79QAdgDqtjgT5Pw+GqjXCya4dxWOo="
+        }
+      ]
+    },
+    {
+      "Route": "js/monaco-editor-loader.js",
+      "AssetFile": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\js\\monaco-editor-loader.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "8812"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"yc0h1gfaLjJB9d79QAdgDqtjgT5Pw+GqjXCya4dxWOo=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 20 Jan 2026 18:20:46 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-yc0h1gfaLjJB9d79QAdgDqtjgT5Pw+GqjXCya4dxWOo="
+        }
+      ]
+    },
+    {
+      "Route": "js/monaco-setup.5ien7fq42r.js",
+      "AssetFile": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\js\\monaco-setup.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2432"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"LUxiu3bSnHoQ5wG0EyX2q0ZsZb1PVo0EGFTRvqm1eMw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 20 Jan 2026 18:20:46 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "5ien7fq42r"
+        },
+        {
+          "Name": "label",
+          "Value": "js/monaco-setup.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-LUxiu3bSnHoQ5wG0EyX2q0ZsZb1PVo0EGFTRvqm1eMw="
+        }
+      ]
+    },
+    {
+      "Route": "js/monaco-setup.js",
+      "AssetFile": "C:\\Users\\babu\\Documents\\CF_STYLE\\src\\OptionsTradingPlatform.Admin\\wwwroot\\js\\monaco-setup.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2432"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"LUxiu3bSnHoQ5wG0EyX2q0ZsZb1PVo0EGFTRvqm1eMw=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 20 Jan 2026 18:20:46 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-LUxiu3bSnHoQ5wG0EyX2q0ZsZb1PVo0EGFTRvqm1eMw="
+        }
+      ]
+    }
+  ]
+}

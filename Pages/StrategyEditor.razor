@@ -1,0 +1,531 @@
+@page "/strategy-editor"
+@page "/strategy-editor/{StrategyId}"
+@inject TradingScriptEngine Engine
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+@inject OptionsTradingPlatform.Data.Services.IStrategyService StrategyService
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+
+<PageTitle>Strategy Editor</PageTitle>
+
+<div class="container-fluid">
+    <div class="row mb-3">
+        <div class="col-12">
+            <h2>Strategy Editor</h2>
+            <p class="text-muted">Create or edit your trading strategy using TradingScript tags</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Left Panel: Editor -->
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <input type="text" class="form-control form-control-sm d-inline-block" style="width: 300px;" 
+                               placeholder="Strategy Name" @bind="strategyName" />
+                    </div>
+                    <div>
+                        <button class="btn btn-sm btn-success me-2" @onclick="SaveStrategy">
+                            <i class="bi bi-save"></i> Save
+                        </button>
+                        <button class="btn btn-sm btn-primary me-2" @onclick="ValidateStrategy">
+                            <i class="bi bi-check-circle"></i> Validate
+                        </button>
+                        <button class="btn btn-sm btn-secondary" @onclick="FormatXML">
+                            <i class="bi bi-code-slash"></i> Format
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body p-0">
+                    <div class="editor-container" style="height: 600px;">
+                        <div id="monaco-editor-container" style="width: 100%; height: 100%;"></div>
+                    </div>
+                    @if (!string.IsNullOrEmpty(validationError))
+                    {
+                        <div class="alert alert-danger m-3 mb-0">
+                            <strong>Validation Error:</strong> @validationError
+                        </div>
+                    }
+                    @if (!string.IsNullOrEmpty(validationSuccess))
+                    {
+                        <div class="alert alert-success m-3 mb-0">
+                            <strong>Success:</strong> @validationSuccess
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel: Help & Tools -->
+        <div class="col-lg-4">
+            <!-- Tag Library -->
+            <div class="card mb-3">
+                <div class="card-header">
+                    <h5 class="mb-0">📚 Tag Library</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <strong>Core Tags:</strong>
+                        <ul class="list-unstyled ms-3">
+                            <li><a href="#" @onclick='() => InsertTag("Authentication")' class="tag-link">Authentication</a></li>
+                            <li><a href="#" @onclick='() => InsertTag("Market")' class="tag-link">Market</a></li>
+                            <li><a href="#" @onclick='() => InsertTag("Data")' class="tag-link">Data</a></li>
+                        </ul>
+                    </div>
+                    <div class="mb-2">
+                        <strong>Analysis Tags:</strong>
+                        <ul class="list-unstyled ms-3">
+                            <li><a href="#" @onclick='() => InsertTag("Indicators")' class="tag-link">Indicators</a></li>
+                            <li><a href="#" @onclick='() => InsertTag("OptionChain")' class="tag-link">OptionChain</a></li>
+                            <li><a href="#" @onclick='() => InsertTag("Conditions")' class="tag-link">Conditions</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <strong>Execution Tags:</strong>
+                        <ul class="list-unstyled ms-3">
+                            <li><a href="#" @onclick='() => InsertTag("Signals")' class="tag-link">Signals</a></li>
+                            <li><a href="#" @onclick='() => InsertTag("Risk")' class="tag-link">Risk</a></li>
+                            <li><a href="#" @onclick='() => InsertTag("Execution")' class="tag-link">Execution</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Panel -->
+            @if (!string.IsNullOrEmpty(selectedTag))
+            {
+                <div class="card mb-3">
+                    <div class="card-header">
+                        <h5 class="mb-0">💡 Help: &lt;@selectedTag&gt;</h5>
+                    </div>
+                    <div class="card-body">
+                        @GetTagHelp(selectedTag)
+                    </div>
+                </div>
+            }
+
+            <!-- Quick Templates -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">📋 Templates</h5>
+                </div>
+                <div class="card-body">
+                    <button class="btn btn-sm btn-outline-primary w-100 mb-2" @onclick='() => LoadTemplate("simple")'>
+                        Simple MA Crossover
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary w-100 mb-2" @onclick='() => LoadTemplate("rsi")'>
+                        RSI Strategy
+                    </button>
+                    <button class="btn btn-sm btn-outline-primary w-100" @onclick='() => LoadTemplate("blank")'>
+                        Blank Template
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter] public string? StrategyId { get; set; }
+
+    private string strategyName = "New Strategy";
+    private string xmlContent = @"<TradingScript version=""1.0"">
+    <Authentication
+        broker=""Zerodha""
+        apiKey=""your-api-key""
+        accessToken=""your-access-token""
+        environment=""PAPER""
+    />
+    
+    <Market
+        exchange=""NSE""
+        symbol=""NIFTY""
+        expiry=""CURRENT""
+        timeframe=""5m""
+    />
+    
+    <Data>
+        <OHLC source=""KITE"" />
+        <LTP source=""KITE"" />
+    </Data>
+    
+    <Indicators>
+        <MAvg id=""ma20"" period=""20"" type=""SMA"" />
+        <MAvg id=""ma50"" period=""50"" type=""SMA"" />
+    </Indicators>
+    
+    <Conditions>
+        <Condition id=""bullish"">
+            ma20 > ma50
+        </Condition>
+    </Conditions>
+    
+    <Signals>
+        <EntrySignal
+            id=""buy""
+            when=""bullish""
+            instrument=""CE""
+            strike=""ATM""
+        />
+    </Signals>
+    
+    <Risk
+        capital=""100000""
+        maxRiskPerTrade=""2%""
+        maxTradesPerDay=""5""
+    >
+        <StopLoss type=""POINTS"" value=""50"" />
+        <Target type=""POINTS"" value=""100"" />
+    </Risk>
+    
+    <Execution
+        mode=""PAPER""
+        orderType=""MARKET""
+        product=""MIS""
+    />
+</TradingScript>";
+
+    private string validationError = "";
+    private string validationSuccess = "";
+    private string selectedTag = "";
+    private OptionsTradingPlatform.Data.Models.TradingStrategy? currentStrategy;
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (!string.IsNullOrEmpty(StrategyId) && int.TryParse(StrategyId, out var id))
+        {
+            // Load existing strategy
+            currentStrategy = await StrategyService.GetStrategyByIdAsync(id);
+            if (currentStrategy != null)
+            {
+                strategyName = currentStrategy.Name;
+                xmlContent = currentStrategy.XmlContent;
+            }
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Load Monaco setup script
+            await JSRuntime.InvokeVoidAsync("eval", @"
+                (function() {
+                    if (!document.getElementById('monaco-setup-script')) {
+                        var script = document.createElement('script');
+                        script.id = 'monaco-setup-script';
+                        script.src = '/js/monaco-setup.js';
+                        document.head.appendChild(script);
+                    }
+                })();
+            ");
+
+            // Wait for script to load
+            await Task.Delay(500);
+            await InitializeMonacoEditor();
+        }
+    }
+
+    private async Task InitializeMonacoEditor()
+    {
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("initMonacoEditor", "monaco-editor-container", xmlContent);
+        }
+        catch (Exception ex)
+        {
+            validationError = $"Failed to initialize editor: {ex.Message}. Using fallback textarea.";
+        }
+    }
+
+    private async Task InsertTag(string tagName)
+    {
+        selectedTag = tagName;
+        var tagTemplate = GetTagTemplate(tagName);
+        
+        // Insert into Monaco Editor
+        try
+        {
+            var currentContent = await JSRuntime.InvokeAsync<string>("getMonacoEditorValue");
+            if (string.IsNullOrEmpty(currentContent))
+            {
+                currentContent = xmlContent; // Fallback
+            }
+            var newContent = currentContent + "\n" + tagTemplate;
+            await JSRuntime.InvokeVoidAsync("setMonacoEditorValue", newContent);
+        }
+        catch (Exception ex)
+        {
+            validationError = $"Failed to insert tag: {ex.Message}";
+        }
+    }
+
+    private string GetTagTemplate(string tagName)
+    {
+        return tagName switch
+        {
+            "Authentication" => @"    <Authentication
+        broker=""Zerodha""
+        apiKey=""""
+        accessToken=""""
+        environment=""PAPER""
+    />",
+            "Market" => @"    <Market
+        exchange=""NSE""
+        symbol=""NIFTY""
+        expiry=""CURRENT""
+        timeframe=""5m""
+    />",
+            "Data" => @"    <Data>
+        <OHLC source=""KITE"" />
+        <LTP source=""KITE"" />
+    </Data>",
+            "Indicators" => @"    <Indicators>
+        <MAvg id=""ma20"" period=""20"" type=""SMA"" />
+    </Indicators>",
+            "Conditions" => @"    <Conditions>
+        <Condition id=""condition1"">
+            ma20 > ma50
+        </Condition>
+    </Conditions>",
+            "Signals" => @"    <Signals>
+        <EntrySignal
+            id=""signal1""
+            when=""condition1""
+            instrument=""CE""
+            strike=""ATM""
+        />
+    </Signals>",
+            "Risk" => @"    <Risk
+        capital=""100000""
+        maxRiskPerTrade=""2%""
+        maxTradesPerDay=""5""
+    >
+        <StopLoss type=""POINTS"" value=""50"" />
+        <Target type=""POINTS"" value=""100"" />
+    </Risk>",
+            "Execution" => @"    <Execution
+        mode=""PAPER""
+        orderType=""MARKET""
+        product=""MIS""
+    />",
+            _ => ""
+        };
+    }
+
+    private RenderFragment GetTagHelp(string tagName)
+    {
+        return builder =>
+        {
+            builder.OpenElement(0, "div");
+            builder.AddContent(1, GetTagHelpText(tagName));
+            builder.CloseElement();
+        };
+    }
+
+    private string GetTagHelpText(string tagName)
+    {
+        return tagName switch
+        {
+            "Authentication" => "Connects to broker API. Required attributes: broker, apiKey, accessToken.",
+            "Market" => "Defines trading universe. Required: symbol. Optional: exchange, expiry, timeframe.",
+            "Data" => "Configures market data sources. Child tags: OHLC, LTP, OI, IV.",
+            "Indicators" => "Calculates technical indicators. Child tags: MAvg, RSI, VWAP, ATR.",
+            "Conditions" => "Defines trading conditions using indicators and market data.",
+            "Signals" => "Generates trading signals when conditions are met.",
+            "Risk" => "Defines risk limits and capital management.",
+            "Execution" => "Configures order execution behavior.",
+            _ => "Select a tag to see help."
+        };
+    }
+
+    private async Task ValidateStrategy()
+    {
+        validationError = "";
+        validationSuccess = "";
+
+        try
+        {
+            // Get current value from Monaco Editor
+            var currentContent = await JSRuntime.InvokeAsync<string>("getMonacoEditorValue");
+            if (string.IsNullOrEmpty(currentContent))
+            {
+                currentContent = xmlContent; // Fallback
+            }
+            
+            var result = await Engine.ExecuteAsync(currentContent);
+            if (result.Success)
+            {
+                validationSuccess = "Strategy is valid and ready to execute!";
+            }
+            else
+            {
+                validationError = result.Message;
+            }
+        }
+        catch (Exception ex)
+        {
+            validationError = $"Validation failed: {ex.Message}";
+        }
+    }
+
+    private async Task FormatXML()
+    {
+        try
+        {
+            // Format using Monaco Editor
+            await JSRuntime.InvokeVoidAsync("formatMonacoEditor");
+            validationSuccess = "XML formatted successfully!";
+        }
+        catch (Exception ex)
+        {
+            validationError = $"Format error: {ex.Message}";
+        }
+    }
+
+    private async Task SaveStrategy()
+    {
+        validationError = "";
+        validationSuccess = "";
+
+        try
+        {
+            // Get current XML from Monaco Editor
+            var currentContent = await JSRuntime.InvokeAsync<string>("getMonacoEditorValue");
+            if (string.IsNullOrEmpty(currentContent))
+            {
+                currentContent = xmlContent; // Fallback
+            }
+
+            // Validate before saving
+            var result = await Engine.ExecuteAsync(currentContent);
+            if (!result.Success)
+            {
+                validationError = $"Cannot save: {result.Message}";
+                return;
+            }
+
+            // Create or update strategy
+            var strategy = currentStrategy ?? new OptionsTradingPlatform.Data.Models.TradingStrategy();
+            strategy.Name = strategyName;
+            strategy.XmlContent = currentContent;
+            strategy.Description = $"Strategy created on {DateTime.Now:yyyy-MM-dd}";
+            strategy.Status = "Draft";
+            strategy.Mode = ExtractModeFromXml(currentContent);
+
+            strategy = await StrategyService.SaveStrategyAsync(strategy);
+            currentStrategy = strategy;
+
+            validationSuccess = $"Strategy '{strategyName}' saved successfully! (ID: {strategy.Id})";
+        }
+        catch (Exception ex)
+        {
+            validationError = $"Failed to save strategy: {ex.Message}";
+        }
+    }
+
+    private string ExtractModeFromXml(string xml)
+    {
+        // Extract mode from Execution tag
+        var match = System.Text.RegularExpressions.Regex.Match(xml, @"mode=""(\w+)""", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        return match.Success ? match.Groups[1].Value : "PAPER";
+    }
+
+    private async Task LoadTemplate(string templateName)
+    {
+        var templateContent = templateName switch
+        {
+            "simple" => @"<TradingScript version=""1.0"">
+    <Authentication broker=""Zerodha"" apiKey="""" accessToken="""" environment=""PAPER"" />
+    <Market symbol=""NIFTY"" timeframe=""5m"" />
+    <Data><OHLC source=""KITE"" /><LTP source=""KITE"" /></Data>
+    <Indicators>
+        <MAvg id=""ma20"" period=""20"" type=""SMA"" />
+        <MAvg id=""ma50"" period=""50"" type=""SMA"" />
+    </Indicators>
+    <Conditions>
+        <Condition id=""bullish"">ma20 > ma50</Condition>
+    </Conditions>
+    <Signals>
+        <EntrySignal id=""buy"" when=""bullish"" instrument=""CE"" strike=""ATM"" />
+    </Signals>
+    <Risk capital=""100000"" maxRiskPerTrade=""2%"" />
+    <Execution mode=""PAPER"" orderType=""MARKET"" />
+</TradingScript>",
+            "rsi" => @"<TradingScript version=""1.0"">
+    <Authentication broker=""Zerodha"" apiKey="""" accessToken="""" environment=""PAPER"" />
+    <Market symbol=""NIFTY"" timeframe=""15m"" />
+    <Data><OHLC source=""KITE"" /><LTP source=""KITE"" /></Data>
+    <Indicators>
+        <RSI id=""rsi14"" period=""14"" />
+    </Indicators>
+    <Conditions>
+        <Condition id=""oversold"">rsi14 < 30</Condition>
+        <Condition id=""overbought"">rsi14 > 70</Condition>
+    </Conditions>
+    <Signals>
+        <EntrySignal id=""buyCall"" when=""oversold"" instrument=""CE"" strike=""ATM"" />
+        <EntrySignal id=""buyPut"" when=""overbought"" instrument=""PE"" strike=""ATM"" />
+    </Signals>
+    <Risk capital=""100000"" maxRiskPerTrade=""1%"" />
+    <Execution mode=""PAPER"" orderType=""MARKET"" />
+</TradingScript>",
+            "blank" => @"<TradingScript version=""1.0"">
+    <Authentication broker=""Zerodha"" apiKey="""" accessToken="""" environment=""PAPER"" />
+    <Market symbol=""NIFTY"" />
+    <Data><OHLC source=""KITE"" /></Data>
+    <Indicators></Indicators>
+    <Conditions></Conditions>
+    <Signals></Signals>
+    <Risk capital=""100000"" />
+    <Execution mode=""PAPER"" />
+</TradingScript>",
+            _ => xmlContent
+        };
+        
+        // Load template into Monaco Editor
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("setMonacoEditorValue", templateContent);
+            xmlContent = templateContent; // Update local state
+            validationSuccess = "Template loaded successfully!";
+        }
+        catch (Exception ex)
+        {
+            validationError = $"Failed to load template: {ex.Message}";
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            await JSRuntime.InvokeVoidAsync("disposeMonacoEditor");
+        }
+        catch { }
+    }
+}
+
+<style>
+    .editor-container {
+        position: relative;
+        border: 1px solid #dee2e6;
+    }
+
+    #monaco-editor-container {
+        min-height: 600px;
+    }
+
+    .tag-link {
+        cursor: pointer;
+        color: #0d6efd;
+        text-decoration: none;
+    }
+
+    .tag-link:hover {
+        text-decoration: underline;
+    }
+</style>
+

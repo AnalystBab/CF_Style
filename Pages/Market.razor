@@ -1,0 +1,232 @@
+@page "/market"
+@inject OptionsTradingPlatform.Core.Broker.IBrokerAdapterFactory BrokerFactory
+
+<PageTitle>Option Chain Viewer</PageTitle>
+
+<div class="container-fluid">
+    <div class="row mb-3">
+        <div class="col-12">
+            <h2>Option Chain Viewer</h2>
+            <p class="text-muted">Real-time option chain analysis</p>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <select class="form-select" @bind="selectedSymbol">
+                <option value="NIFTY">NIFTY</option>
+                <option value="BANKNIFTY">BANKNIFTY</option>
+                <option value="FINNIFTY">FINNIFTY</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <select class="form-select" @bind="selectedExpiry">
+                <option value="CURRENT">Current Week</option>
+                <option value="NEXT">Next Week</option>
+            </select>
+        </div>
+        <div class="col-md-4">
+            <button class="btn btn-primary w-100" @onclick="RefreshChain">
+                🔄 Refresh
+            </button>
+        </div>
+    </div>
+
+    <!-- Underlying Info -->
+    <div class="row mb-3">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">📊 Underlying Info</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <strong>Spot:</strong> ₹@(spotPrice.ToString("N2"))
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Change:</strong> <span class="@(change >= 0 ? "text-success" : "text-danger")">
+                                @(change >= 0 ? "+" : "")@(change.ToString("N2")) (@(changePercent.ToString("N2"))%)
+                            </span>
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Volume:</strong> @(volume.ToString("N0"))
+                        </div>
+                        <div class="col-md-3">
+                            <strong>IV:</strong> @(iv.ToString("N2"))%
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Option Chain Table -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Option Chain</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th colspan="6" class="text-center bg-danger text-white">PUT OPTIONS</th>
+                                    <th class="text-center bg-info">STRIKE</th>
+                                    <th colspan="6" class="text-center bg-success text-white">CALL OPTIONS</th>
+                                </tr>
+                                <tr>
+                                    <th>LTP</th>
+                                    <th>OI</th>
+                                    <th>IV</th>
+                                    <th>Δ</th>
+                                    <th>Γ</th>
+                                    <th>Θ</th>
+                                    <th></th>
+                                    <th>LTP</th>
+                                    <th>OI</th>
+                                    <th>IV</th>
+                                    <th>Δ</th>
+                                    <th>Γ</th>
+                                    <th>Θ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var strike in optionChain)
+                                {
+                                    <tr class="@(strike.IsATM ? "table-warning" : "")">
+                                        <td>@strike.PutLTP.ToString("N2")</td>
+                                        <td>@(strike.PutOI / 1000)K</td>
+                                        <td>@strike.PutIV.ToString("N1")%</td>
+                                        <td>@strike.PutDelta.ToString("N2")</td>
+                                        <td>@strike.PutGamma.ToString("N3")</td>
+                                        <td>@strike.PutTheta.ToString("N2")</td>
+                                        <td class="text-center fw-bold">
+                                            @strike.StrikePrice.ToString("N0")
+                                            @if (strike.IsATM)
+                                            {
+                                                <span class="badge bg-warning">ATM</span>
+                                            }
+                                        </td>
+                                        <td>@strike.CallLTP.ToString("N2")</td>
+                                        <td>@(strike.CallOI / 1000)K</td>
+                                        <td>@strike.CallIV.ToString("N1")%</td>
+                                        <td>@strike.CallDelta.ToString("N2")</td>
+                                        <td>@strike.CallGamma.ToString("N3")</td>
+                                        <td>@strike.CallTheta.ToString("N2")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Option Chain Metrics -->
+    <div class="row mt-3">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5>Put-Call Ratio (PCR)</h5>
+                    <h3>@(pcr.ToString("N2"))</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5>Max Pain</h5>
+                    <h3>₹@(maxPain.ToString("N0"))</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5>Total OI</h5>
+                    <h3>@(totalOI / 1000000)M</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string selectedSymbol = "NIFTY";
+    private string selectedExpiry = "CURRENT";
+    private decimal spotPrice = 19500.50m;
+    private decimal change = 125.30m;
+    private decimal changePercent = 0.65m;
+    private long volume = 45200000;
+    private decimal iv = 18.5m;
+    private decimal pcr = 1.15m;
+    private decimal maxPain = 19400m;
+    private long totalOI = 15200000;
+
+    private List<OptionChainRow> optionChain = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadOptionChain();
+    }
+
+    private async Task LoadOptionChain()
+    {
+        // Generate sample option chain data
+        optionChain = new List<OptionChainRow>();
+        var baseStrike = Math.Round(spotPrice / 50) * 50; // Round to nearest 50
+
+        for (int i = -5; i <= 5; i++)
+        {
+            var strike = baseStrike + (i * 50);
+            var isATM = Math.Abs(strike - spotPrice) < 25;
+
+            optionChain.Add(new OptionChainRow
+            {
+                StrikePrice = strike,
+                IsATM = isATM,
+                PutLTP = Math.Max(0, (spotPrice - strike) * 0.1m),
+                PutOI = 1000000 + (int)(Math.Abs(i) * 100000),
+                PutIV = 20m - (Math.Abs(i) * 0.5m),
+                PutDelta = -0.1m - (i * 0.1m),
+                PutGamma = 0.05m,
+                PutTheta = -0.5m,
+                CallLTP = Math.Max(0, (strike - spotPrice) * 0.1m),
+                CallOI = 1200000 + (int)(Math.Abs(i) * 100000),
+                CallIV = 18m + (Math.Abs(i) * 0.5m),
+                CallDelta = 0.9m - (i * 0.1m),
+                CallGamma = 0.05m,
+                CallTheta = -0.5m
+            });
+        }
+
+        optionChain = optionChain.OrderByDescending(o => o.StrikePrice).ToList();
+    }
+
+    private async Task RefreshChain()
+    {
+        await LoadOptionChain();
+    }
+
+    private class OptionChainRow
+    {
+        public decimal StrikePrice { get; set; }
+        public bool IsATM { get; set; }
+        public decimal PutLTP { get; set; }
+        public long PutOI { get; set; }
+        public decimal PutIV { get; set; }
+        public decimal PutDelta { get; set; }
+        public decimal PutGamma { get; set; }
+        public decimal PutTheta { get; set; }
+        public decimal CallLTP { get; set; }
+        public long CallOI { get; set; }
+        public decimal CallIV { get; set; }
+        public decimal CallDelta { get; set; }
+        public decimal CallGamma { get; set; }
+        public decimal CallTheta { get; set; }
+    }
+}
